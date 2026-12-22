@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add logical icon support and styling options to Add-NodeCard; include example and tests
 - Add bsky-post job to Release workflow for automated release announcements
 
+### :wrench: Fixed
+
+- Fix [#57](https://github.com/AsBuiltReport/AsBuiltReport.Diagram/issues/57)
+
 ### :arrows_clockwise: Changed
 
 - Bump module version to v1.0.15
