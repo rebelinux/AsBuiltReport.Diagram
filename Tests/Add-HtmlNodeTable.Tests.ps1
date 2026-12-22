@@ -13,6 +13,7 @@ Describe Add-HtmlNodeTable {
             'DomainController' = 'AD_DC.png'
             'Subnets' = 'AD_Subnets.png'
         }
+        $IconPath = Join-Path -Path $TestsFolder -ChildPath 'Icons'
         $DCsArray = @('Server-dc-01v', 'Server-dc-02v', 'Server-dc-03v', 'Server-dc-04v', 'Server-dc-05v', 'Server-dc-06v')
         $SubnetsArray = @(
             @{'IP' = '192.168.5.0' },
@@ -24,25 +25,25 @@ Describe Add-HtmlNodeTable {
         )
 
 
-        $HTMLMultiColumn = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -AditionalInfo $SubnetsArray
-        $HTMLMultiColumnDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -DraftMode $true -AditionalInfo $SubnetsArray
+        $HTMLMultiColumn = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -AdditionalInfo $SubnetsArray
+        $HTMLMultiColumnDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -DraftMode $true -AdditionalInfo $SubnetsArray
 
-        $HTMLMultiColumnSubGraph = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -AditionalInfo $SubnetsArray
-        $HTMLMultiColumnSubGraphDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -AditionalInfo $SubnetsArray
+        $HTMLMultiColumnSubGraph = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -AdditionalInfo $SubnetsArray
+        $HTMLMultiColumnSubGraphDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -AdditionalInfo $SubnetsArray
 
-        $HTMLMultiColumnSubGraphTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -SubgraphLabelPos 'Top' -AditionalInfo $SubnetsArray
-        $HTMLMultiColumnSubGraphDebugTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -SubgraphLabelPos 'Top' -AditionalInfo $SubnetsArray
+        $HTMLMultiColumnSubGraphTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -SubgraphLabelPos 'Top' -AdditionalInfo $SubnetsArray
+        $HTMLMultiColumnSubGraphDebugTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -SubgraphLabelPos 'Top' -AdditionalInfo $SubnetsArray
 
 
 
-        $HTMLSingleColumn = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -Align 'Center' -iconType 'DomainController' -AditionalInfo $SubnetsArray
-        $HTMLSingleColumnDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -Align 'Center' -iconType 'DomainController' -DraftMode $true -AditionalInfo $SubnetsArray
+        $HTMLSingleColumn = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -Align 'Center' -iconType 'DomainController' -AdditionalInfo $SubnetsArray
+        $HTMLSingleColumnDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -Align 'Center' -iconType 'DomainController' -DraftMode $true -AdditionalInfo $SubnetsArray
 
-        $HTMLSingleSubGraph = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -AditionalInfo $SubnetsArray
-        $HTMLSingleSubGraphDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -AditionalInfo $SubnetsArray
+        $HTMLSingleSubGraph = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -AdditionalInfo $SubnetsArray
+        $HTMLSingleSubGraphDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -AdditionalInfo $SubnetsArray
 
-        $HTMLSingleSubGraphTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -SubgraphLabelPos 'Top' -AditionalInfo $SubnetsArray
-        $HTMLSingleSubGraphDebugTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -SubgraphLabelPos 'Top' -AditionalInfo $SubnetsArray
+        $HTMLSingleSubGraphTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -SubgraphLabelPos 'Top' -AdditionalInfo $SubnetsArray
+        $HTMLSingleSubGraphDebugTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -SubgraphLabelPos 'Top' -AdditionalInfo $SubnetsArray
     }
 
     It 'Should return a multi column HTML table with icon image at each cell' {
@@ -96,10 +97,44 @@ Describe Add-HtmlNodeTable {
     It 'Should Throw a Message' {
         { Add-HtmlNodeTable -Name 'Test' -inputObject $DCsArray -ImagesObj $Images -Align 'Center' -iconType 'DomainControlle' } | Should -Throw -ExpectedMessage 'Error: DomainControlle IconType not found in Images object'
     }
-    It 'Should render array-valued multi-key AditionalInfo content when a MultiIcon group has exactly 1 item' {
-        $HTMLSingleItemMultiKeyInfo = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject @('Server-dc-01v') -iconType 'DomainController' -MultiIcon -AditionalInfo ([Ordered]@{ 'Address Space' = @('10.3.0.0/16'); 'Role' = @('Spoke') })
+    It 'Should render array-valued multi-key AdditionalInfo content when a MultiIcon group has exactly 1 item' {
+        $HTMLSingleItemMultiKeyInfo = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject @('Server-dc-01v') -iconType 'DomainController' -MultiIcon -AdditionalInfo ([Ordered]@{ 'Address Space' = @('10.3.0.0/16'); 'Role' = @('Spoke') })
         $HTMLSingleItemMultiKeyInfo | Should -Match 'Address Space: 10\.3\.0\.0/16'
         $HTMLSingleItemMultiKeyInfo | Should -Match 'Role: Spoke'
         $HTMLSingleItemMultiKeyInfo | Should -Not -Match 'System\.Object\[\]'
+    }
+
+    It 'Should keep the misspelled AditionalInfo parameter as a backward-compatible alias' {
+        $result = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject @('Server-01') -iconType 'DomainController' -AditionalInfo ([ordered]@{
+            Status = 'Online'
+        })
+
+        $result | Should -Match 'Status: Online'
+    }
+
+    It 'Should render mapped additional information icons and support cells without images' {
+        $result = Add-HtmlNodeTable -Name 'Test' -ImagesObj @{ DomainController = 'Server.png'; Subnets = 'Server.png' } -inputObject @('Server-01') -iconType 'DomainController' -AdditionalInfo ([ordered]@{
+            IP = '10.0.0.1'
+            Status = 'Online'
+        }) -AdditionalInfoIconType @{
+            IP = 'Subnets'
+            Status = 'NoIcon'
+        }
+
+        $result | Should -Match '<TD ALIGN="Center"><IMG SRC="Server.png"/></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">IP: 10.0.0.1</FONT></TD>'
+        $result | Should -Match '<TD ALIGN="Center" colspan="1"><FONT POINT-SIZE="14">Status: Online</FONT></TD>'
+    }
+
+    It 'Should scale and debug mapped additional information icons' {
+        $result = Add-HtmlNodeTable -Name 'Test' -ImagesObj @{ DomainController = 'Server.png'; Subnets = 'Server.png' } -inputObject @('Server-01') -iconType 'DomainController' -AdditionalInfo ([ordered]@{
+            IP = '10.0.0.1'
+        }) -AdditionalInfoIconType @{ IP = 'Subnets' } -AdditionalInfoImageSizePercent 50 -IconPath $IconPath
+        $debugResult = Add-HtmlNodeTable -Name 'Test' -ImagesObj @{ DomainController = 'Server.png'; Subnets = 'Server.png' } -inputObject @('Server-01') -iconType 'DomainController' -AdditionalInfo ([ordered]@{
+            IP = '10.0.0.1'
+        }) -AdditionalInfoIconType @{ IP = 'Subnets' } -DraftMode $true
+
+        $result | Should -Match 'FIXEDSIZE="true" WIDTH="[0-9.]+?" HEIGHT="[0-9.]+?"><IMG SRC="Server.png"/></TD>'
+        $debugResult | Should -Match 'BGCOLOR="#FFCCCC" ALIGN="Center"><FONT FACE="Segoe Ui" Color="#000000" POINT-SIZE="14">Server.png</FONT>'
+        $debugResult | Should -Not -Match '<IMG SRC="Server.png"/>'
     }
 }
