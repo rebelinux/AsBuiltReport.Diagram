@@ -73,7 +73,9 @@ function Add-HtmlNodeTable {
         The text font color used inside the cell. Default is #000000.
 
     .PARAMETER IconType
-        Node Icon type. This parameter is mandatory if ImagesObj is specified.
+        Node icon type. This parameter is mandatory if ImagesObj is specified.
+        With -MultiIcon, provide one icon type per inputObject element to render a distinct
+        image for each object. A scalar value continues to use the same image for every object.
 
     .PARAMETER ColumnSize
         The number of columns to split the object inside the HTML table. Default is 1.
@@ -83,6 +85,7 @@ function Add-HtmlNodeTable {
 
     .PARAMETER MultiIcon
         Allow to draw an icon for each table element. If not set, the table shares a single icon.
+        When IconType contains multiple values, its value count must match inputObject count.
         Each element's icon cell gets its own PORT="Icon_{Element}" (in addition to the label cell's existing
         PORT="{Element}"), so an edge can be routed onto the icon specifically via Add-NodeEdge's -HeadPort/-TailPort.
 
@@ -493,6 +496,10 @@ function Add-HtmlNodeTable {
         [hashtable] $GraphvizAttributes = @{}
     )
 
+    if ($iconType.Count -gt 1 -and $iconType.Count -ne $inputObject.Count) {
+        throw "IconType must contain one value per inputObject element when multiple icon types are specified. Received $($iconType.Count) icon types for $($inputObject.Count) objects."
+    }
+
     if ($inputObject.Count -le 1) {
         $Group = $inputObject
     } else {
@@ -574,7 +581,9 @@ function Add-HtmlNodeTable {
             }
         }
 
-        return '<TD ALIGN="{0}" colspan="1"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR>{1}<TD ALIGN="{0}"><FONT POINT-SIZE="{2}">{3}</FONT></TD></TR></TABLE></TD>' -f $Align, $imageCell, $FontSize, $content
+        $cellSpacing = if ($hasConfiguredImage) { 5 } else { 0 }
+        $cellSeparator = if ($hasConfiguredImage) { '<TD WIDTH="5"></TD>' } else { '' }
+        return '<TD ALIGN="{0}" colspan="1"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="{1}" CELLPADDING="0"><TR>{2}{3}<TD ALIGN="{0}"><FONT POINT-SIZE="{4}">{5}</FONT></TD></TR></TABLE></TD>' -f $Align, $cellSpacing, $imageCell, $cellSeparator, $FontSize, $content
     }
 
     $FontBold = $true

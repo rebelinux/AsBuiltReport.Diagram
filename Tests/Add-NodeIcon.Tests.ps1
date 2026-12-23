@@ -87,8 +87,8 @@ Describe Add-NodeIcon {
             Other = 'No image'
         })
 
-        $output | Should -Match '<TD ALIGN="Center"><IMG SRC="Server.png"/></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Process: Running</FONT></TD>'
-        $output | Should -Match '<TD ALIGN="Center"><IMG SRC="Cloud.png"/></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Memory: 4GB</FONT></TD>'
+        $output | Should -Match '<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="5" CELLPADDING="0"><TR><TD ALIGN="Center"><IMG SRC="Server.png"/></TD><TD WIDTH="5"></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Process: Running</FONT></TD>'
+        $output | Should -Match '<TD ALIGN="Center"><IMG SRC="Cloud.png"/></TD><TD WIDTH="5"></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Memory: 4GB</FONT></TD>'
         $output | Should -Match '<TR><TD PORT="Status" BGCOLOR="#FFFFFF" ALIGN="Center" colspan="1"><FONT POINT-SIZE="14">Status: Stopped</FONT></TD></TR>'
         $output | Should -Match '<TR><TD PORT="Other" BGCOLOR="#FFFFFF" ALIGN="Center" colspan="1"><FONT POINT-SIZE="14">Other: No image</FONT></TD></TR>'
     }
@@ -105,8 +105,8 @@ Describe Add-NodeIcon {
             Memory = '4GB'
         }) -IconDebug $true
 
-        $output | Should -Match '<TD BGCOLOR="#FFCCCC" ALIGN="Center"><FONT FACE="Segoe Ui" Color="#000000" POINT-SIZE="14">Server.png</FONT></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Process: Running</FONT></TD>'
-        $output | Should -Match '<TD BGCOLOR="#FFCCCC" ALIGN="Center"><FONT FACE="Segoe Ui" Color="#000000" POINT-SIZE="14">Cloud.png</FONT></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Memory: 4GB</FONT></TD>'
+        $output | Should -Match '<TD BGCOLOR="#FFCCCC" ALIGN="Center"><FONT FACE="Segoe Ui" Color="#000000" POINT-SIZE="14">Server.png</FONT></TD><TD WIDTH="5"></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Process: Running</FONT></TD>'
+        $output | Should -Match '<TD BGCOLOR="#FFCCCC" ALIGN="Center"><FONT FACE="Segoe Ui" Color="#000000" POINT-SIZE="14">Cloud.png</FONT></TD><TD WIDTH="5"></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">Memory: 4GB</FONT></TD>'
         $output | Should -Not -Match '<IMG SRC="(Server|Cloud).png"/>'
     }
 

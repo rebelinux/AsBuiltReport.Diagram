@@ -429,7 +429,8 @@ function Add-NodeIcon {
                 return '<TR><TD PORT="{0}" BGCOLOR="{1}" ALIGN="{2}" colspan="1"><FONT POINT-SIZE="{3}">{4}</FONT></TD></TR>' -f $Key, $CellBackgroundColor, $Align, $FontSize, $content
             }
 
-            $markup = [System.Text.StringBuilder]::new('<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR>')
+            $cellSpacing = if ($hasConfiguredImage) { 5 } else { 0 }
+            $markup = [System.Text.StringBuilder]::new('<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="{0}" CELLPADDING="0"><TR>' -f $cellSpacing)
             $imageCells = [System.Text.StringBuilder]::new()
             foreach ($imageSource in $imageSources) {
                 $additionalImageSize = $null
@@ -450,6 +451,9 @@ function Add-NodeIcon {
             }
 
             [void] $markup.Append($imageCells.ToString())
+            if ($hasConfiguredImage) {
+                [void] $markup.Append('<TD WIDTH="5"></TD>')
+            }
             $text = if ($hasConfiguredImage) { $content } else { [regex]::Replace($content, $imagePattern, '').Trim() }
             [void] $markup.Append(('<TD ALIGN="{0}"><FONT POINT-SIZE="{1}">{2}</FONT></TD>' -f $Align, $FontSize, $text))
             [void] $markup.Append('</TR></TABLE>')

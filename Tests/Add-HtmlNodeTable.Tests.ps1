@@ -33,6 +33,8 @@ Describe Add-HtmlNodeTable {
 
         $HTMLMultiColumnSubGraphTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -SubgraphLabelPos 'Top' -AdditionalInfo $SubnetsArray
         $HTMLMultiColumnSubGraphDebugTop = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject $DCsArray -ColumnSize 3 -Align 'Center' -iconType 'DomainController' -MultiIcon -Subgraph -SubgraphIconType 'DomainController' -SubgraphLabel 'Domain Controllers' -DraftMode $true -SubgraphLabelPos 'Top' -AdditionalInfo $SubnetsArray
+        $HTMLDistinctIcons = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject @('Server-01', 'Server-02') -ColumnSize 2 -Align 'Center' -iconType @('DomainController', 'Subnets') -MultiIcon
+        $HTMLDistinctIconsDebug = Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject @('Server-01', 'Server-02') -ColumnSize 2 -Align 'Center' -iconType @('DomainController', 'Subnets') -MultiIcon -DraftMode $true
 
 
 
@@ -94,6 +96,18 @@ Describe Add-HtmlNodeTable {
         $HTMLSingleColumn | Should -Not -Match 'PORT="Icon_'
         $HTMLSingleColumnDebug | Should -Not -Match 'PORT="Icon_'
     }
+    It 'Should render a distinct icon for each input object' {
+        $HTMLDistinctIcons | Should -Match '<TD PORT="Icon_Server-01" ALIGN="Center" colspan="1"><img src="AD_DC.png"/></TD>'
+        $HTMLDistinctIcons | Should -Match '<TD PORT="Icon_Server-02" ALIGN="Center" colspan="1"><img src="AD_Subnets.png"/></TD>'
+    }
+    It 'Should render distinct icon filenames for each input object in DraftMode' {
+        $HTMLDistinctIconsDebug | Should -Match '<TD PORT="Icon_Server-01".*AD_DC\.png</FONT></TD>'
+        $HTMLDistinctIconsDebug | Should -Match '<TD PORT="Icon_Server-02".*AD_Subnets\.png</FONT></TD>'
+    }
+    It 'Should reject an IconType array that does not match the input object count' {
+        { Add-HtmlNodeTable -Name 'Test' -ImagesObj $Images -inputObject @('Server-01', 'Server-02', 'Server-03') -iconType @('DomainController', 'Subnets') -MultiIcon } |
+            Should -Throw -ExpectedMessage 'IconType must contain one value per inputObject element when multiple icon types are specified. Received 2 icon types for 3 objects.'
+    }
     It 'Should Throw a Message' {
         { Add-HtmlNodeTable -Name 'Test' -inputObject $DCsArray -ImagesObj $Images -Align 'Center' -iconType 'DomainControlle' } | Should -Throw -ExpectedMessage 'Error: DomainControlle IconType not found in Images object'
     }
@@ -121,7 +135,7 @@ Describe Add-HtmlNodeTable {
             Status = 'NoIcon'
         }
 
-        $result | Should -Match '<TD ALIGN="Center"><IMG SRC="Server.png"/></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">IP: 10.0.0.1</FONT></TD>'
+        $result | Should -Match '<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="5" CELLPADDING="0"><TR><TD ALIGN="Center"><IMG SRC="Server.png"/></TD><TD WIDTH="5"></TD><TD ALIGN="Center"><FONT POINT-SIZE="14">IP: 10.0.0.1</FONT></TD>'
         $result | Should -Match '<TD ALIGN="Center" colspan="1"><FONT POINT-SIZE="14">Status: Online</FONT></TD>'
     }
 

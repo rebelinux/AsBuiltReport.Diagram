@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add logical icon support and styling options to Add-NodeCard; include example and tests
 - Add bsky-post job to Release workflow for automated release announcements
+- Add support for setting custom icons for nodes additionalinfo section in the diagram
 
 ### :arrows_clockwise: Changed
 
