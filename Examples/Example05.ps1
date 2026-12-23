@@ -1,7 +1,24 @@
-#    ** This time we will add icons and additional information to Node objects.**
-
 <#
-    This example demonstrates how to create a 3-tier web application diagram using the AsBuiltReport.Diagram.
+.SYNOPSIS
+    Creates an icon-based three-tier application diagram with server metadata.
+
+.DESCRIPTION
+    Demonstrates Add-NodeIcon, ordered AdditionalInfo properties, icon mappings, and a custom icon for a metadata row.
+
+.PARAMETER Path
+    Output directory for generated diagram files.
+
+.PARAMETER Format
+    Output format(s) to generate; defaults to png.
+
+.PARAMETER DraftMode
+    Enables visual troubleshooting aids in generated diagrams.
+
+.OUTPUTS
+    Diagram files are written to Path in the requested format(s).
+
+.NOTES
+    Uses SubGraph and Add-NodeIcon with ImagesObj and AdditionalInfo. Each run writes the selected format files to Path; DraftMode enables troubleshooting borders.
 #>
 
 [CmdletBinding()]

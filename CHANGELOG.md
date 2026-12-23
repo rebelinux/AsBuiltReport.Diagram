@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Corrected 'AditionalInfo' to 'AdditionalInfo' in Example06.ps1, Example07.ps1, Example08.ps1, Example09.ps1, Example10.ps1, Example11.ps1, Example12.ps1, Example13.ps1, Example14.ps1, Example15.ps1, Example16.ps1.
 - Updated tests in Add-HtmlNodeTable.Tests.ps1, Add-HtmlSubGraph.Tests.ps1, Add-NodeIcon.Tests.ps1, and Example05.Tests.ps1 to reflect the spelling correction.
 - Added backward compatibility for the misspelled 'AditionalInfo' parameter in tests to ensure existing functionality remains intact.
+- Update example scripts with enhanced SYNOPSIS and DESCRIPTION sections for clarity and usability
 
 ### :wrench: Fixed
 
