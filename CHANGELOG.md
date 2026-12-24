@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add bsky-post job to Release workflow for automated release announcements
 - Add support for setting custom icons for nodes additionalinfo section in the diagram
 - Add new icon images for CPU, RAM, RedHat, and Ubuntu
+- Add Add-PointLine function and corresponding examples and tests
 
 ### :arrows_clockwise: Changed
 
