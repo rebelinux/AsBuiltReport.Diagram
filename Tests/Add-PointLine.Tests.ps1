@@ -21,9 +21,20 @@ Describe Add-PointLine {
         [string]$Output = Add-PointLine -NodeNames 'Start', 'End' -IconDebug $true `
             -GraphvizAttributes @{ style = 'dashed' }
 
-        $Output | Should -Match 'color="red"'
+        $Output | Should -Match '"Start" \[.*shape="plain"'
+        $Output | Should -Match '"End" \[.*shape="plain"'
         $Output | Should -Match 'fillcolor="red"'
+        $Output | Should -Match 'color="red"'
         $Output | Should -Match 'style="dashed"'
+    }
+
+    It 'supports DraftMode as an alias for debug mode' {
+        [string]$Output = Add-PointLine -NodeNames 'Start', 'End' -DraftMode $true
+
+        $Output | Should -Match '"Start" \[.*shape="plain"'
+        $Output | Should -Match '"End" \[.*shape="plain"'
+        $Output | Should -Match 'fillcolor="red"'
+        $Output | Should -Match 'color="red"'
     }
 
     It 'requires at least two point nodes' {

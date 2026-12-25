@@ -42,7 +42,7 @@ function Add-PointLine {
         Additional Graphviz attributes applied to each segment.
 
     .PARAMETER IconDebug
-        Renders point nodes in red for troubleshooting. Alias: DraftMode.
+        Renders point nodes as red labeled cells and line segments in red for troubleshooting. Alias: DraftMode.
 
     .EXAMPLE
         Add-PointLine -NodeNames 'Start', 'Proxy', 'Repository' -LineLength 3
@@ -116,17 +116,23 @@ function Add-PointLine {
     }
 
     if ($IconDebug) {
-        $PointColor = 'red'
-    }
-
-    $PointAttributes = @{
-        color     = $PointColor
-        fillcolor = $PointColor
-        shape     = 'point'
-        fixedsize = 'true'
-        width     = $PointSize
-        height    = $PointSize
-        style     = 'filled'
+        $LineColor = 'red'
+        $PointAttributes = @{
+            color     = 'black'
+            fillcolor = 'red'
+            shape     = 'plain'
+            style     = 'filled'
+        }
+    } else {
+        $PointAttributes = @{
+            color     = $PointColor
+            fillcolor = $PointColor
+            shape     = 'point'
+            fixedsize = 'true'
+            width     = $PointSize
+            height    = $PointSize
+            style     = 'filled'
+        }
     }
 
     Node $NodeNames -Attributes $PointAttributes
